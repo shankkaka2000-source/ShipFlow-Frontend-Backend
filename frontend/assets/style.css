@@ -1,0 +1,173 @@
+/* Bootstrap xử lý bố cục và component. File này chỉ tùy chỉnh phần riêng của ShipFlow. */
+body { font-family: Arial, sans-serif; background: #f4f6f9; color: #25364a; }
+button, input, select, textarea, code { font-family: inherit; }
+[hidden] { display: none !important; }
+label { font-weight: 600; }
+.card { border-radius: .35rem; }
+.table th { white-space: nowrap; }
+.table td { vertical-align: middle; min-width: 90px; }
+.table-secondary-text { display: block; font-size: .8rem; color: #6c757d; margin-top: .25rem; }
+.cell-address { display: block; max-width: 240px; white-space: normal; font-size: .8rem; color: #6c757d; }
+.progress { height: .6rem; }
+.form-section-title { width: 100%; margin: 1rem 5px; padding-bottom: .5rem; border-bottom: 1px solid #ddd; font-weight: bold; }
+#tracking-result:focus { outline: 2px solid #80bdff; outline-offset: 3px; }
+#toasts { position: sticky; top: 10px; z-index: 1020; }
+.modal-body { overflow-wrap: anywhere; }
+.list-group-item { overflow-wrap: anywhere; }
+
+/* Màu thương hiệu và khung trang */
+:root {
+    --site-ink: #182e40;
+    --site-navy: #172d3d;
+    --site-accent: #176450;
+    --site-mint: #adf2df;
+    --site-muted: #526674;
+    --site-line: #dbe4e4;
+}
+/* Dùng flex theo chiều dọc để chân trang có thể nằm sát đáy khi nội dung ngắn. */
+.site-page { display: flex; flex-direction: column; min-height: 100vh; }
+.site-navbar { background: #fff; border-bottom: 1px solid var(--site-line); padding-block: .7rem; }
+.site-admin-navbar { background: var(--site-navy); }
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    font-size: 1.22rem;
+    font-weight: 700;
+}
+.site-navbar .navbar-brand { color: var(--site-ink); }
+.site-navbar .navbar-nav .nav-link { color: var(--site-muted); }
+.site-navbar .navbar-nav .nav-link:hover { color: var(--site-ink); }
+.site-nav-button, .site-back { color: var(--site-accent); font-size: .9rem; font-weight: 700; }
+.site-nav-button { border-color: #bdd8cf; border-radius: .5rem; }
+.site-nav-button:hover, .site-nav-button:focus {
+    color: var(--site-accent);
+    background: #e6f5ef;
+    border-color: var(--site-accent);
+}
+.site-back:hover { color: #104c3c; }
+.site-main { padding-top: 2.25rem; padding-bottom: 2.75rem; }
+
+/* Khung giới thiệu và biểu mẫu */
+.site-panel {
+    overflow: hidden;
+    color: var(--site-ink);
+    background: #fff;
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px rgba(23, 45, 61, .07);
+}
+.site-panel > .site-intro, .site-form { padding: clamp(1.35rem, 4vw, 2.75rem); }
+.site-intro { color: #fff; background: var(--site-navy); }
+.site-eyebrow {
+    color: var(--site-mint);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    margin-bottom: .9rem;
+}
+.site-intro h1, .site-intro-title {
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.13;
+    margin-bottom: 1rem;
+}
+.site-intro h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.site-intro-title { font-size: clamp(1.75rem, 3vw, 2.45rem); }
+.site-intro-text { max-width: 35ch; color: #c8d9e0; line-height: 1.6; }
+.site-route { display: block; width: 100%; height: auto; margin-top: 1.5rem; }
+.site-login { max-width: 880px; }
+.site-form-title {
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    margin-bottom: .55rem;
+}
+.site-form-description, .site-step p { color: var(--site-muted); }
+.site-form-description { margin-bottom: 1.35rem; }
+.site-form .form-group { margin-bottom: 1.2rem; }
+.site-form label { font-size: .91rem; }
+.site-form .form-control {
+    height: auto;
+    min-height: 2.85rem;
+    padding: .6rem .75rem;
+    border-color: #c4d1d6;
+    border-radius: .5rem;
+}
+/* Đổi viền và thêm vòng sáng để người dùng thấy ô đang nhập hoặc đang chọn bằng bàn phím. */
+.site-form .form-control:focus {
+    border-color: var(--site-accent);
+    box-shadow: 0 0 0 .2rem rgba(23, 100, 80, .18);
+}
+.site-submit, .site-submit:disabled {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    border-radius: .5rem;
+    padding: .65rem 1rem;
+    font-weight: 700;
+}
+.site-submit:not(:disabled):hover, .site-submit:not(:disabled):focus,
+.site-submit:not(:disabled):active {
+    background: #104c3c;
+    border-color: #104c3c;
+}
+
+/* Hướng dẫn và kết quả tra cứu */
+.site-guide { padding-top: .75rem; }
+.site-step {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--site-line);
+}
+.site-step-number {
+    flex-shrink: 0;
+    border-radius: .45rem;
+    background: #e2f3eb;
+    color: var(--site-accent);
+    padding: .25rem .5rem;
+    font-size: .8rem;
+    font-weight: 700;
+}
+.site-step h3 { margin: .15rem 0 .35rem; }
+.site-step p { font-size: .93rem; margin: 0; }
+.site-result { border-color: var(--site-line); border-radius: .8rem; }
+.site-result-header { background: #e2f3eb; color: var(--site-ink); }
+.site-result-header:first-child { border-radius: .8rem .8rem 0 0; }
+.site-result-status { font-size: 1.15rem; font-weight: 700; color: var(--site-accent); margin-bottom: .25rem; }
+.site-timeline .list-group-item { padding-left: 1.35rem; }
+.site-timeline .list-group-item::before {
+    content: "";
+    position: absolute;
+    left: .15rem;
+    top: 1.25rem;
+    width: .55rem;
+    height: .55rem;
+    border: 2px solid var(--site-accent);
+    border-radius: 50%;
+}
+
+/* Chân trang dùng chung */
+.site-footer { background: var(--site-navy); color: #c8d9e0; font-size: .92rem; }
+.site-footer-main { padding-top: 2rem; padding-bottom: 1.65rem; }
+.site-footer-heading { color: #fff; font-size: .95rem; font-weight: 700; margin-bottom: .75rem; }
+.site-footer-description { max-width: 35ch; }
+.site-footer a { color: #f0f8f9; }
+.site-footer a:hover { color: var(--site-mint); }
+.site-footer li + li { margin-top: .35rem; }
+.site-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .35rem 1rem;
+    padding: .9rem 0;
+    border-top: 1px solid #39515f;
+    font-size: .82rem;
+}
+@media (max-width: 575.98px) {
+    .site-main { padding-top: 1.25rem; padding-bottom: 1.75rem; }
+    .site-navbar .navbar-collapse { padding-top: .65rem; }
+}
+@media print { .navbar, aside, #toasts, .btn, .site-footer { display: none !important; } }
